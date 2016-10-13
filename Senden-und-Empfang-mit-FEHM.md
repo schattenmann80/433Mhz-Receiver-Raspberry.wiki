@@ -62,7 +62,7 @@ Mittels FEHM Befehle senden und mit receiver an einem anderen RaspberryPi empfan
     - ```cd 433Mhz-Receiver-Raspberry```
     - ```sudo make```
   - Hardware installation
-    - Empfänger (Receiver) Dateneingang ist pin 2 unter dem WiringPi layout (GIPO 27 normal Layout)
+    - Empfänger (Receiver) Dateneingang ist pin 2 unter dem WiringPi layout (GIPO 27 normales Layout)
     - Der Ausgangspin ist auswählbar duch das Kommandozeilen Argument ([Nach WiringPi Layout](https://projects.drogon.net/raspberry-pi/wiringpi/pins/))
 
 ## Einrichten und benutzen
