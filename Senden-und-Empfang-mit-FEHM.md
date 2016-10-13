@@ -37,7 +37,7 @@ Mittels FEHM Befehle senden und mit receiver an einem anderen RaspberryPi empfan
 
   `define [Eigener Name1] dummy`
 
-  `attr [Eigener Name1] setList state:<Eigener Name2>`
+  `attr [Eigener Name1] setList state:[Eigener Name2]`
 
   `attr [Eigener Name1] room [Eigener Raumname]`
 
