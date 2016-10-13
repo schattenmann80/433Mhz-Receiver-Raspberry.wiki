@@ -50,6 +50,7 @@ Mittels FEHM Befehle senden und mit receiver an einem anderen RaspberryPi empfan
   Jetzt kann man unter [Eigener Raumname] senden.
 
 # Empfänger:
+## Installation
   - Downloade und builde wiringPI
     - ```git clone git://git.drogon.net/wiringPi```
     - ```cd wiringPi```
@@ -62,4 +63,13 @@ Mittels FEHM Befehle senden und mit receiver an einem anderen RaspberryPi empfan
     - ```sudo make```
   - Hardware installation
     - Empfänger (Receiver) Dateneingang ist pin 2 unter dem WiringPi layout (GIPO 27 normal Layout)
-    - Der Ausgangspin ist auswählbar duch das Kommandozeilen Argument
+    - Der Ausgangspin ist auswählbar duch das Kommandozeilen Argument ([Nach WiringPi Layout](https://projects.drogon.net/raspberry-pi/wiringpi/pins/))
+
+## Einrichten und benutzen
+- Starte den receiver im lausch Modus beim empfänger Raspberry mit dem Befehl<br>
+  `sudo ./receiver -l`
+- Sende einen Befehl durch den Sende Raspberry.
+- Jetzt sollte beim Empfänger eine Nachricht Ausgegeben worden sein. Merke dir den **Message Code**
+- Beende den receiver mit Strg  und c
+- Starte den receiver mit dem Befehl `sudo ./receiver [Ausgangspin] [Message Code]`
+- Jetzt sollte der [Ausgangspin] für 500 ms auf High gehen wenn man beim Sender die Nachricht sendet
