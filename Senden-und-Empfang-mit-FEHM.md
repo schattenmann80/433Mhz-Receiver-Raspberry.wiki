@@ -39,8 +39,12 @@ Mittels FEHM Befehle senden und mit receiver an einem anderen RaspberryPi empfan
 
   `attr [Eigener Name1] setList state:<Eigener Name2>`
 
-  `attr [Eigener Name1] room <Eigener Raumname>`
+  `attr [Eigener Name1] room [Eigener Raumname]`
 
-  `attr [Eigener Name1] webCmd <Eigener Name2>`
+  `attr [Eigener Name1] webCmd [Eigener Name2]`
 
-  `define [Eigener Name3] notify <Eigener Name1>.* {system("/usr/bin/send [5 Stellige Binärzahl z.b 11010] [Zahl zwischen 1 und 4] [0 oder 1] &")}`
+  `define [Eigener Name3] notify [Eigener Name1].* {system("/usr/bin/send [5 Stellige Binärzahl z.b 11010] [Zahl zwischen 1 und 4] [0 oder 1] &")}`
+
+- **Senden**
+
+  Jetzt kann man unter [Eigener Raumname] senden.
