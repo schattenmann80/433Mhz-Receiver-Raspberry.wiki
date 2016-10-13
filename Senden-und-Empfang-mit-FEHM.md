@@ -32,4 +32,15 @@ Mittels FEHM Befehle senden und mit receiver an einem anderen RaspberryPi empfan
 
   VCC => 5 V
 
-- **FEHM Einrichten** Dazu müssen folgende Befehle in der FEHM Consolle eingegeben werden
+- **FEHM Einrichten** Dazu müssen folgende Befehle in der FEHM Consolle eingegeben werden. 
+<br>Fehlder mit [] Klammern müssen selber bennant werden. D.H aus [Eigener Name1] wird z.b Taster. Dann muss aber überall wo [Eigener Name1] steht auch Taster stehen.
+
+  `define [Eigener Name1] dummy`
+
+  `attr [Eigener Name1] setList state:<Eigener Name2>`
+
+  `attr [Eigener Name1] room <Eigener Raumname>`
+
+  `attr [Eigener Name1] webCmd <Eigener Name2>`
+
+  `define [Eigener Name3] notify <Eigener Name1>.* {system("/usr/bin/send 11111 1 0 &")}`
