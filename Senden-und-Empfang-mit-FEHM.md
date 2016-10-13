@@ -48,3 +48,18 @@ Mittels FEHM Befehle senden und mit receiver an einem anderen RaspberryPi empfan
 - **Senden**
 
   Jetzt kann man unter [Eigener Raumname] senden.
+
+# Empfänger:
+  - Downloade und builde wiringPI
+    - ```git clone git://git.drogon.net/wiringPi```
+    - ```cd wiringPi```
+    - ```sudo ./build```
+  
+  - Downloade dieses repository
+    - ```cd /home/pi```
+    - ```git clone --recursive https://github.com/schattenmann80/433Mhz-Receiver-Raspberry.git```
+    - ```cd 433Mhz-Receiver-Raspberry```
+    - ```sudo make```
+  - Hardware installation
+    - Empfänger (Receiver) Dateneingang ist pin 2 unter dem WiringPi layout (GIPO 27 normal Layout)
+    - Der Ausgangspin ist auswählbar duch das Kommandozeilen Argument
