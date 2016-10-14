@@ -73,3 +73,11 @@ Mittels FEHM Befehle senden und mit receiver an einem anderen RaspberryPi empfan
 - Beende den receiver mit Strg  und c
 - Starte den receiver mit dem Befehl `sudo ./receiver [Ausgangspin] [Message Code]`
 - Jetzt sollte der [Ausgangspin] für 500 ms auf High gehen wenn man beim Sender die Nachricht sendet
+
+## Autostart
+Es gibt die möglichkeit dem receiver (Empfänger) bei jedem systemstart mitzustarten.
+ - Dazu muss in der Datei init der pin und der message code hinterlegt werden.<br>
+    Öffne mit einem text editor die Datei init und trage in die erste Zeile den Outputpin ein
+    und in die zweite Zeile den message Code dann speichere es.
+ - Jetzt muss noch die nachfolgende Zeile in die Datei /etc/rc.local oberhalb vor "exit(o)" eingetragen werden. <br>
+    `/home/pi/433Mhz-Receiver-Raspberry/receiver -s &`
