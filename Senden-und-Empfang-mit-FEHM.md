@@ -56,22 +56,22 @@ Mittels FEHM Befehle senden und mit receiver an einem anderen RaspberryPi empfan
     - ```cd wiringPi```
     - ```sudo ./build```
   
-  - Downloade dieses repository
+  - Downloade dieses Repository:
     - ```cd /home/pi```
     - ```git clone --recursive https://github.com/schattenmann80/433Mhz-Receiver-Raspberry.git```
     - ```cd 433Mhz-Receiver-Raspberry```
     - ```sudo make```
-  - Hardware installation
-    - Empfänger (Receiver) Dateneingang ist pin 2 unter dem WiringPi layout (GIPO 27 normales Layout)
+  - Hardware installation:
+    - Empfänger (Receiver) Dateneingang ist pin 2 unter dem WiringPi layout (GIPO 27 bei normalem Layout)
     - Der Ausgangspin ist auswählbar duch das Kommandozeilen Argument ([Nach WiringPi Layout](https://projects.drogon.net/raspberry-pi/wiringpi/pins/))
 
 ## Einrichten und benutzen
-- Starte den receiver im lausch Modus beim empfänger Raspberry mit dem Befehl<br>
+- Starte das Receiver-Programm im "lausch" Modus beim empfänger Raspberry mit dem Befehl<br>
   `sudo ./receiver -l`
-- Sende einen Befehl durch den Sende Raspberry.
-- Jetzt sollte beim Empfänger eine Nachricht Ausgegeben worden sein. Merke dir den **Message Code**
-- Beende den receiver mit Strg  und c
-- Starte den receiver mit dem Befehl `sudo ./receiver [Ausgangspin] [Message Code]`
+- Sende einen Befehl vom Sende Raspberry.
+- Jetzt sollte beim Empfänger eine Nachricht angekommen sein. Merke dir den **Message Code**
+- Beende den Receiver mit Strg und c
+- Starte den Receiver mit dem Befehl `sudo ./receiver [Ausgangspin] [Message Code]`
 - Jetzt sollte der [Ausgangspin] für 500 ms auf High gehen wenn man beim Sender die Nachricht sendet
 
 ## Autostart
@@ -81,3 +81,18 @@ Es gibt die möglichkeit dem receiver (Empfänger) bei jedem systemstart mitzust
     und in die zweite Zeile den message Code dann speichere es.
  - Jetzt muss noch die nachfolgende Zeile in die Datei /etc/rc.local oberhalb vor "exit(o)" eingetragen werden. <br>
     `/home/pi/433Mhz-Receiver-Raspberry/receiver -s &`
+
+## Schaltzeit und Ausgangspin ändern
+- öffne dazu die datei receiver.cpp mit einem Texteditor
+
+### Pin ändern
+- In Zeile 89 sollte `int PIN = 2;` stehen. Hier muss die 2 durch die gewünschte Pinnummer ersetzt werden
+- Weiter mit Schritt Kompilieren
+
+### Schaltzeit ändern
+- In Zeile 43 sollte `delay (500);` stehen. Hier muss die 500 durch einen anderen Wert in milisekunden ersetzt werden.
+- Weiter mit Schritt Kompilieren
+
+### Erneut Kompilieren
+- Damit die Änderungen wirksam werden muss der Code noch Kompiliert werden.
+- Dazu muss der Befehl `sudo make` eingegeben werden. Danach sollten alle Änderungen wirksam sein.
